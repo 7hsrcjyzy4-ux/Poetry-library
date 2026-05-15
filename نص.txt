@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ديوان الشعر النبطي | المكتبة الشاملة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cairo', sans-serif; background-color: #0a0a0a; color: #e0d6c2; line-height: 1.7; }
+        .container { max-width: 1300px; margin: 0 auto; padding: 0 20px; }
+        header { padding: 20px 0; border-bottom: 1px solid rgba(212, 175, 55, 0.2); backdrop-filter: blur(10px); background: rgba(10, 10, 10, 0.8); position: sticky; top: 0; z-index: 100; }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo { font-family: 'Amiri', serif; font-size: 2rem; font-weight: 700; color: #d4af37; text-decoration: none; }
+        nav a { color: #e0d6c2; text-decoration: none; margin: 0 15px; font-weight: 600; font-size: 1rem; }
+        nav a:hover, nav a.active { color: #d4af37; }
+        .search-box { display: flex; align-items: center; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.3); border-radius: 30px; padding: 8px 16px; }
+        .search-box input { background: transparent; border: none; color: #e0d6c2; font-family: 'Cairo', sans-serif; padding: 5px 10px; outline: none; width: 180px; }
+        .search-box button { background: none; border: none; color: #d4af37; cursor: pointer; font-size: 1.2rem; }
+        .hero { text-align: center; padding: 80px 0 60px; }
+        .hero h1 { font-family: 'Amiri', serif; font-size: 3.5rem; color: #d4af37; text-shadow: 0 0 20px rgba(212,175,55,0.3); margin-bottom: 15px; }
+        .hero p { font-size: 1.25rem; max-width: 700px; margin: 0 auto 30px; color: #b8a88a; }
+        .gold-btn { display: inline-block; background: linear-gradient(135deg, #d4af37, #b8962e); color: #0a0a0a; padding: 14px 40px; border-radius: 40px; text-decoration: none; font-weight: 700; font-size: 1.1rem; transition: 0.3s; border: 1px solid #e0c56e; cursor: pointer; }
+        .gold-btn:hover { background: linear-gradient(135deg, #e0c56e, #d4af37); box-shadow: 0 15px 35px rgba(212,175,55,0.4); transform: translateY(-2px); }
+        .section-title { font-family: 'Amiri', serif; font-size: 2.5rem; color: #d4af37; margin: 40px 0 30px; text-align: center; position: relative; }
+        .section-title::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 80px; height: 2px; background: #d4af37; }
+        .poets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 30px; margin: 40px 0; }
+        .poet-card { background: rgba(20,20,20,0.7); backdrop-filter: blur(15px); border: 1px solid rgba(212,175,55,0.15); border-radius: 20px; overflow: hidden; transition: 0.4s; cursor: pointer; text-align: center; padding-bottom: 20px; text-decoration: none; color: inherit; display: block; }
+        .poet-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(212,175,55,0.15); border-color: rgba(212,175,55,0.5); }
+        .poet-img { width: 100%; height: 200px; background: linear-gradient(45deg, #1a1a10, #0f0f0a); display: flex; align-items: center; justify-content: center; font-size: 3rem; color: #d4af37; }
+        .poet-card h3 { font-family: 'Amiri', serif; font-size: 1.8rem; color: #d4af37; margin: 15px 0 5px; }
+        .poet-card p { color: #b8a88a; font-size: 0.95rem; padding: 0 15px; }
+        .poem-count { background: rgba(212,175,55,0.1); color: #d4af37; padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; display: inline-block; margin-top: 10px; }
+        .featured-poem { background: rgba(20,20,20,0.9); backdrop-filter: blur(20px); border: 1px solid rgba(212,175,55,0.25); border-radius: 30px; padding: 50px 40px; margin: 60px 0; text-align: center; position: relative; overflow: hidden; }
+        .featured-poem::before { content: ''; position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: radial-gradient(circle, rgba(212,175,55,0.2), transparent 70%); }
+        .featured-poem h2 { color: #d4af37; font-family: 'Amiri', serif; margin-bottom: 20px; }
+        .verse { font-family: 'Amiri', serif; font-size: 1.8rem; line-height: 2.2; color: #e0d6c2; margin: 20px 0; }
+        .poet-name { color: #b8962e; font-weight: 600; margin-top: 20px; display: block; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-content { background: #1a1a10; border: 1px solid #d4af37; padding: 40px; border-radius: 20px; max-width: 700px; width: 90%; max-height: 80vh; overflow-y: auto; position: relative; }
+        .modal-close { position: absolute; top: 10px; right: 20px; background: none; border: none; color: #d4af37; font-size: 2rem; cursor: pointer; }
+        .poems-list-modal { margin-top: 20px; }
+        .poem-item-modal { background: rgba(255,255,255,0.03); border: 1px solid rgba(212,175,55,0.2); padding: 15px; margin-bottom: 10px; border-radius: 10px; cursor: pointer; transition: 0.2s; }
+        .poem-item-modal:hover { border-color: #d4af37; background: rgba(212,175,55,0.05); }
+        .poem-content-full { white-space: pre-line; font-family: 'Amiri', serif; font-size: 1.4rem; line-height: 2.2; margin-top: 20px; }
+        footer { border-top: 1px solid rgba(212,175,55,0.2); padding: 30px 0; text-align: center; color: #8a7b62; margin-top: 60px; }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .header-inner { flex-direction: column; gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="container header-inner">
+                <a href="#" class="logo" onclick="renderHome()">ديوان<span style="color:#c9a84c"> النبط</span></a>
+                <nav>
+                    <a href="#" onclick="renderHome()">الرئيسية</a>
+                    <a href="#" onclick="renderAllPoets()">الشعراء</a>
+                </nav>
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="ابحث عن شاعر أو قصيدة..." onkeyup="handleSearch(event)">
+                    <button onclick="search()">🔍</button>
+                </div>
+            </div>
+        </header>
+        <main class="container" id="main-content"></main>
+        <footer>
+            <div class="container">© 2025 ديوان النبط - جميع الحقوق محفوظة</div>
+        </footer>
+    </div>
+
+    <script>
+        // ========== قاعدة البيانات المضمنة ==========
+        const poetsData = [
+            {
+                id: 1,
+                name: "خالد الفيصل",
+                slug: "khalid",
+                bio: "شاعر وأديب سعودي، يتميز بالحكمة والغزل العفيف.",
+                image: "",
+                poemCount: 3
+            },
+            {
+                id: 2,
+                name: "بدر بن عبدالمحسن",
+                slug: "badr",
+                bio: "مهندس الكلمة، رمز التجديد في الشعر النبطي.",
+                image: "",
+                poemCount: 2
+            },
+            {
+                id: 3,
+                name: "محمد بن راشد آل مكتوم",
+                slug: "mohammed",
+                bio: "قائد وشاعر، قصائده ملهمة تعكس الفخر والوطنية.",
+                image: "",
+                poemCount: 2
+            },
+            {
+                id: 4,
+                name: "سعد الدوسري",
+                slug: "saad",
+                bio: "من عمالقة النبط، عرف بالجزالة وقوة المعنى.",
+                image: "",
+                poemCount: 2
+            },
+            {
+                id: 5,
+                name: "عبدالله بن عون",
+                slug: "abdullah",
+                bio: "شاعر نبطي متميز، جمع بين الفصحى والعامية.",
+                image: "",
+                poemCount: 2
+            },
+            {
+                id: 6,
+                name: "فهد عافت",
+                slug: "fahad",
+                bio: "شاعر سعودي معاصر، يتميز بالأسلوب الساخر والواقعي.",
+                image: "",
+                poemCount: 2
+            },
+            {
+                id: 7,
+                name: "نايف صقر",
+                slug: "nayef",
+                bio: "شاعر نبطي كويتي، عرف بقصائده العاطفية.",
+                image: "",
+                poemCount: 2
+            },
+            {
+                id: 8,
+                name: "تركي بن حميد",
+                slug: "turki",
+                bio: "شاعر نبطي قديم، من شعراء الحكمة والفروسية.",
+                image: "",
+                poemCount: 2
+            },
+            {
+                id: 9,
+                name: "سلطان بن وسام",
+                slug: "sultan",
+                bio: "شاعر إماراتي معاصر، يكتب القصائد الوطنية والعاطفية.",
+                image: "",
+                poemCount: 2
+            },
+            {
+                id: 10,
+                name: "محمد الأحمد السديري",
+                slug: "mohammed-alsadiri",
+                bio: "شاعر وأمير سعودي، تميزت قصائده بالحكمة والغزل.",
+                image: "",
+                poemCount: 2
+            }
+        ];
+
+        const poemsData = [
+            // خالد الفيصل
+            { id: 1, title: "يا زين", content: "يا زين لا تظلم غرامك وتجفاني ... وتخون عهد الحب وتنسى الموده\nما هزني شوقٍ ولا هزّ ثاني ... إلا غرامٍ في ضمايرك شده", poetId: 1 },
+            { id: 2, title: "وش علي", content: "وش علي لو قلت لك إني أحبك ... واشبكي من فرقاك ما أظن لي حيل\nأنتظر منك الليالي تجي بك ... وكل ما مرت بيوم قلت يمكن الليل", poetId: 1 },
+            { id: 3, title: "قصيدة فخر", content: "أنا البدوي اللي ليا صاح صياحي ... رفعت الراس وفعال الرجال فعوله\nحريب الأفعال ما أهاب الرياحي ... ولا همني من عقب الأجواد ذلوله", poetId: 1 },
+            // بدر بن عبدالمحسن
+            { id: 4, title: "فوق الثرى", content: "فوق الثرى يعلو بني آدم ولا ... تبقى الجبال ولا تخلد الأنهار\nتمشي بنا الدنيا على درب الهوى ... والعمر ما بين الأسى والأفراح", poetId: 2 },
+            { id: 5, title: "لا تتركين", content: "لا تتركين القلب في وسط الهوى ... وتروحين وتتركينه للرياح\nإنتي الغلا وأروع حكاية في الدنا ... وأنا الغريب اللي معك ضيع سلاح", poetId: 2 },
+            // محمد بن راشد
+            { id: 6, title: "قمة المجد", content: "قمة المجد ما توهب لأي شخص ... ولا تنصاد بالغصب والعنت\nقمة المجد بالأخلاق والأصل ... وبالعزوم اللي مثل السيف باتت", poetId: 3 },
+            { id: 7, title: "صقر", content: "يا صقر ياللي فوق شاهق تعلّيت ... عساك دومٍ فوق غاية مرامك\nما مثلك اللي بالمكارم تعليت ... ولا مثلك اللي بالطيب زادت مقامك", poetId: 3 },
+            // سعد الدوسري
+            { id: 8, title: "حكمة الدهر", content: "الدهر له حكم وبالعلم تقراه ... والوقت له دور وبالأيام يطريك\nمن عاش بالجهل ما يدري بمعناه ... واللي سعى للعلا صعبٍ مراقيه", poetId: 4 },
+            { id: 9, title: "العزوة", content: "العزوة اللي من قديمٍ رفعناها ... ما ننزل الراية ولو طالت يد الدهر\nحنا هل العوجا على الطيب ربناها ... وحنا على العهد الوفي باقين والبر", poetId: 4 },
+            // عبدالله بن عون
+            { id: 10, title: "طيف الحبيب", content: "طيف الحبيب اللي سرى لي ومضى ... كنّه خيال الليل في غسق الدجى\nسلّم عليّ وقال لي وين الرضا ... قلت الرضا في وصل من هو ما رضى", poetId: 5 },
+            { id: 11, title: "الغلا", content: "الغلا يا صاح ما هو كلمة تقال ... الغلا أفعال وتضحيات وأحاسيس\nالغلا إن غاب شخصك صار لك بالبال ... وإن حضر تلقى بقلبه لك كراسيس", poetId: 5 },
+            // فهد عافت
+            { id: 12, title: "بساطة", content: "أنا أحب البساطة والكلام اللين ... وأكره التعقيد والرسميات الزايدة\nالنفس تعشق طبعها والإحساس الدين ... ما تبي قناع ولا مظاهر متعايدة", poetId: 6 },
+            { id: 13, title: "الحال", content: "الحال ما يخفى على كل عابر ... والنفس تشكي والسنين تجاوب\nما عاد لي في هالزمان مكابر ... إلا بقايا صبر روحي تحارب", poetId: 6 },
+            // نايف صقر
+            { id: 14, title: "عشق", content: "عشقك سرى بالروح مثل الدم اللي ... يجري ولو قطعت الوريد إنتهى بي\nيا سيدي والله ما في الحب ملي ... قلبٍ تحكم فيه غيرك وهبي", poetId: 7 },
+            { id: 15, title: "الغريب", content: "أنا الغريب اللي مع الناس ما عاد ... له ضحكةٍ تروي عروق المشاعر\nأنا السؤال اللي بلا جوب ميلاد ... وغربتي في وسط روحي ظواهر", poetId: 7 },
+            // تركي بن حميد
+            { id: 16, title: "الفارس", content: "يركب على صهوة جواده ويثني ... والسيف في يمينه براقٍ هبوبه\nينخى به الفرسان يوم التمني ... ويصيح في حوماتها ما يهوبه", poetId: 8 },
+            { id: 17, title: "وصية", content: "يا ولدي وصاتي لك اليوم تذكار ... خذ من تجاربني ترى العمر عبره\nلا تامن اللي بين ضلوعه لك نار ... وارجع لربك في الشدايد وعسره", poetId: 8 },
+            // سلطان بن وسام
+            { id: 18, title: "دار زايد", content: "دار زايد عزها ما له مثيل ... في علاها شامخه بين الديار\nحاكمها بالطيب يضرب به مثل ... شيخنا اللي طيبته طابت قرار", poetId: 9 },
+            { id: 19, title: "الوفا", content: "الوفا طبعي ولاني بمتغير ... والكريم أصله على الطيب ثابت\nما أبيع العمر لو صرت متأخر ... عن مواصيل الوفا وأنا ثابت", poetId: 9 },
+            // محمد الأحمد السديري
+            { id: 20, title: "روحي", content: "روحي وروحك بالفطرة تجاذبها ... أرواحنا قبل الأجساد متلاقين\nلو الزمن بين ضلعينك يعاقبها ... تبقى المحبة على عهد المحبين", poetId: 10 },
+            { id: 21, title: "الليل", content: "الليل يا بعد اللي مضى من سنيني ... والليل يا همٍ على الصدر ممتده\nأسامر الطاري وأنا في حنيني ... وأشكي على اللي بالمحبه تودده", poetId: 10 }
+        ];
+
+        // ========== وظائف العرض ==========
+        function renderHome() {
+            const main = document.getElementById('main-content');
+            const poets = poetsData;
+            const randomPoem = poemsData[Math.floor(Math.random() * poemsData.length)];
+            const randomPoet = poetsData.find(p => p.id === randomPoem.poetId);
+
+            let poetsHTML = '';
+            poets.forEach(poet => {
+                poetsHTML += `
+                <div class="poet-card" onclick="renderPoet(${poet.id})">
+                    <div class="poet-img">🎭</div>
+                    <h3>${poet.name}</h3>
+                    <p>${poet.bio.substring(0, 60)}...</p>
+                    <span class="poem-count">${poet.poemCount} قصيدة</span>
+                </div>`;
+            });
+
+            main.innerHTML = `
+                <section class="hero">
+                    <h1>مكتبة الشعر النبطي الشاملة</h1>
+                    <p>ديوان رقمي يجمع روائع الشعر النبطي لـ ${poets.length} شاعراً وأكثر من ${poemsData.length} قصيدة</p>
+                    <button class="gold-btn" onclick="renderAllPoets()">تصفح جميع الشعراء</button>
+                </section>
+                <h2 class="section-title">أبرز الشعراء</h2>
+                <div class="poets-grid">${poetsHTML}</div>
+                <div class="featured-poem">
+                    <h2>📖 قصيدة مميزة</h2>
+                    <div class="verse">${randomPoem.content.substring(0, 200)}...</div>
+                    <span class="poet-name">— ${randomPoet.name}</span>
+                </div>
+            `;
+        }
+
+        function renderAllPoets() {
+            const main = document.getElementById('main-content');
+            let poetsHTML = '';
+            poetsData.forEach(poet => {
+                poetsHTML += `
+                <div class="poet-card" onclick="renderPoet(${poet.id})">
+                    <div class="poet-img">🎭</div>
+                    <h3>${poet.name}</h3>
+                    <p>${poet.bio.substring(0, 60)}...</p>
+                    <span class="poem-count">${poet.poemCount} قصيدة</span>
+                </div>`;
+            });
+            main.innerHTML = `
+                <h2 class="section-title" style="margin-top:40px;">جميع الشعراء (${poetsData.length})</h2>
+                <div class="poets-grid">${poetsHTML}</div>
+            `;
+        }
+
+        function renderPoet(poetId) {
+            const poet = poetsData.find(p => p.id === poetId);
+            if (!poet) return;
+            const poems = poemsData.filter(p => p.poetId === poetId);
+            const main = document.getElementById('main-content');
+
+            let poemsListHTML = '';
+            poems.forEach(poem => {
+                poemsListHTML += `
+                <div class="poem-item-modal" onclick="showPoem(${poem.id})">
+                    <h3>${poem.title}</h3>
+                    <p>${poem.content.substring(0, 80)}...</p>
+                </div>`;
+            });
+
+            main.innerHTML = `
+                <div style="margin-top:40px;">
+                    <h1 style="color:#d4af37; font-family:'Amiri',serif; font-size:2.5rem;">${poet.name}</h1>
+                    <p style="color:#b8a88a;">${poet.bio}</p>
+                    <h2 class="section-title">القصائد (${poems.length})</h2>
+                    <div class="poems-list-modal">${poemsListHTML}</div>
+                </div>
+            `;
+        }
+
+        function showPoem(poemId) {
+            const poem = poemsData.find(p => p.id === poemId);
+            if (!poem) return;
+            const poet = poetsData.find(p => p.id === poem.poetId);
+            const overlay = document.createElement('div');
+            overlay.className = 'modal-overlay';
+            overlay.innerHTML = `
+                <div class="modal-content">
+                    <button class="modal-close" onclick="this.closest('.modal-overlay').remove()">&times;</button>
+                    <h2 style="color:#d4af37; font-family:'Amiri',serif; text-align:center;">${poem.title}</h2>
+                    <div class="poem-content-full">${poem.content}</div>
+                    <span class="poet-name" style="display:block; text-align:center; margin-top:20px;">— ${poet ? poet.name : ''}</span>
+                </div>
+            `;
+            overlay.addEventListener('click', function(e) { if (e.target === overlay) overlay.remove(); });
+            document.body.appendChild(overlay);
+        }
+
+        function handleSearch(e) {
+            if (e.key === 'Enter') search();
+        }
+
+        function search() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) return renderHome();
+            const main = document.getElementById('main-content');
+            const results = [];
+
+            // البحث في الشعراء
+            poetsData.forEach(poet => {
+                if (poet.name.includes(query) || poet.bio.includes(query)) {
+                    results.push({ type: 'poet', data: poet });
+                }
+            });
+
+            // البحث في القصائد
+            poemsData.forEach(poem => {
+                if (poem.title.includes(query) || poem.content.includes(query)) {
+                    const poet = poetsData.find(p => p.id === poem.poetId);
+                    results.push({ type: 'poem', data: { ...poem, poetName: poet ? poet.name : '' } });
+                }
+            });
+
+            if (results.length === 0) {
+                main.innerHTML = `<h2 style="color:#d4af37; text-align:center; margin-top:40px;">لا توجد نتائج لـ "${query}"</h2>`;
+                return;
+            }
+
+            let html = `<h2 style="color:#d4af37; text-align:center; margin-top:40px;">نتائج البحث عن "${query}" (${results.length})</h2>`;
+            html += '<div class="poets-grid">';
+            results.forEach(item => {
+                if (item.type === 'poet') {
+                    html += `<div class="poet-card" onclick="renderPoet(${item.data.id})">
+                        <div class="poet-img">🎭</div>
+                        <h3>${item.data.name}</h3>
+                        <p>${item.data.bio.substring(0,60)}</p>
+                        <span class="poem-count">شاعر</span>
+                    </div>`;
+                } else {
+                    html += `<div class="poet-card" onclick="showPoem(${item.data.id})">
+                        <div class="poet-img">📜</div>
+                        <h3>${item.data.title}</h3>
+                        <p>${item.data.content.substring(0,60)}...</p>
+                        <span class="poem-count">${item.data.poetName}</span>
+                    </div>`;
+                }
+            });
+            html += '</div>';
+            main.innerHTML = html;
+        }
+
+        // تحميل الصفحة الرئيسية افتراضياً
+        window.onload = renderHome;
+    </script>
+</body>
+</html>
